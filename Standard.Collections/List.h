@@ -28,7 +28,7 @@ namespace Standard_Collections
 		void RemoveItemAtIndex(int index);
 		bool RemoveItemByValueFirstFound(const TData& value);
 
-		TData& GetItemAtIndex(int index);
+		TData& GetItemAtIndex(int index) const;
 		inline TData GetItemAtIndexCopy(int index) { return GetItemAtIndex(index); }
 		
 		TData ReplaceItemAtIndex(const TData& data, int index);
@@ -40,7 +40,7 @@ namespace Standard_Collections
 		inline bool IsEmpty() { return !count; }
 		inline void Clear() { while (count) RemoveItemAtIndex(0); }
 
-		TData* ToArray(int& count) const;
+		TData* ToArray(int& outCount) const;
 
 		void AddFront(const TData& data) override { AddItemAtIndex(data, 0); }
 		void AddBack(const TData& data) override { AddItem(data); }
@@ -50,12 +50,18 @@ namespace Standard_Collections
 		bool RemoveBack() override { if (IsEmpty()) return false; RemoveItem(); return true; }
 		bool RemoveAt(int index) override { if (index >= count || index < 0) return false; RemoveItemAtIndex(index); return true; }
 
-		bool GetAt(int index, TData& data) const override { if (index >= count || index < 0) { data = nullptr; return false; } data = GetItemAtIndex(index); return true; }
+		bool GetFront(TData& data) const override { if (IsEmpty()) return false; data = GetItemAtIndex(0); return true; }
+		bool GetBack(TData& data) const override { if (IsEmpty()) return false; data = GetItemAtIndex(count - 1); return true; }
+
+		bool GetAt(int index, TData& data) const override { if (index >= count || index < 0) return false; data = GetItemAtIndex(index); return true; }
 		bool SetAt(const TData& data, int index) override
 		{
-			TData& _data; 
+			TData& itemReference = GetItemAtIndex(index);
+			itemReference = data;
+
+			/*TData* _data; 
 			return GetAt(index, _data); 
-			_data = data;
+			_data = data;*/
 		}
 		bool ReplaceAt(const TData& data, int index, TData& replacedItem) override { if (index >= count || index < 0) return false; replacedItem = ReplaceItemAtIndex(data, index); }
 	};

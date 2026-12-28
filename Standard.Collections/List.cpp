@@ -120,7 +120,7 @@ namespace Standard_Collections
 	}
 
 	template<typename TData>
-	TData& List<TData>::GetItemAtIndex(int index)
+	TData& List<TData>::GetItemAtIndex(int index) const
 	{
 		if (index < 0)
 		{
@@ -168,10 +168,10 @@ namespace Standard_Collections
 	}
 
 	template<typename TData>
-	TData* List<TData>::ToArray(int& count) const
+	TData* List<TData>::ToArray(int& outCount) const
 	{
-		count = this->count;
-		TData* listArray = new TData[count];
+		outCount = this->count;
+		TData* listArray = new TData[outCount];
 		ListNode<TData>* currentNode = head;
 
 		for (size_t i = 0; i < count; i++)
