@@ -37,7 +37,7 @@ namespace Standard_Collections
 
 		inline bool Contain(const TData& value) const { return (GetIndexOfValueFirstFound(value) == -1 ? false : true); }
 
-		inline bool IsEmpty() { return !count; }
+		inline bool IsEmpty() const { return !count; }
 		inline void Clear() { while (count) RemoveItemAtIndex(0); }
 
 		TData* ToArray(int& outCount) const;
